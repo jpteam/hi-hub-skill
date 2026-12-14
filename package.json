@@ -1,6 +1,6 @@
 {
   "name": "hi-hub-skill",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "HI Hub guide skill for AI coding assistants. One command finds Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Copilot, OpenCode, Windsurf and more, and installs into the ones you pick.",
   "type": "module",
   "bin": {
