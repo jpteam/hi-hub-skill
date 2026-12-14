@@ -1,50 +1,117 @@
-# HI Hub skill
+# HI Hub Guide for AI assistants
 
-An agent skill that guides people through **HI Hub** (joinhihub.com) step by step. It works for candidates, hirers, vendors, institutions and admins. It also connects a hirer's AI tool to **HI Hub MCP** and uses it to build draft job posts.
+This adds step-by-step help with [HI Hub](https://joinhihub.com) to your AI assistant: Claude, Codex, Copilot, Cursor and others.
 
-The skill acts as an orchestrator:
+Ask a question in your own words, such as "I just signed up as a hirer, what do I do next?" or "How do I submit my timesheet?". The assistant figures out what you need and walks you through it, one step at a time, using the real menu and button names in HI Hub.
 
-1. It works out who you are and what you're trying to do.
-2. It picks a route: a quick answer, a multi-step journey, connecting an AI tool, or doing the job-draft work through HI Hub MCP.
-3. It walks you through each step with the real menu and button names.
+## What it can help you with
 
-## Works with
-
-Claude Code · claude.ai · Claude Desktop · OpenAI Codex · GitHub Copilot (VS Code) · Cursor · Gemini CLI · OpenCode · and any other AI tool that reads Agent Skills (`SKILL.md`).
-
-ChatGPT doesn't load skills. ChatGPT users can still connect HI Hub MCP (see below) and ask in their own words.
+- **Candidates:** signing up, onboarding, your profile and HI Score, skill tests, finding and applying for jobs, AI interviews, offers, timesheets, and getting paid.
+- **Hirers:** setting up your company, plans and billing, posting jobs, your hiring pipeline, tests and AI interviews, offers, timesheets, and invoices. Your assistant can also **write draft job posts for you**: see [Let your AI write job posts](#let-your-ai-write-job-posts-hirers).
+- **Recruitment agencies (vendors):** representing candidates, approving applications, signing offers, timesheets, and invoices.
+- **Colleges (institutions):** programs and batches, inviting students, and tracking placements.
+- **Everyone:** courses and certificates, community, events, notifications, and fixing errors.
 
 ## Install
 
-| Where | Command |
-|---|---|
-| Claude Code (you) | `npx hi-hub-skill` → `~/.claude/skills/hihub` |
-| Claude Code (one project) | `npx hi-hub-skill --project` → `./.claude/skills/hihub` |
-| Codex, Copilot, Cursor, Gemini CLI, OpenCode, any Agent Skills tool | `npx hi-hub-skill --dir <your tool's skills folder>/hihub`, e.g. `npx hi-hub-skill --dir ~/.agents/skills/hihub` |
-| Several tools at once, from GitHub | `npx skills add jpteam/hi-hub-skill` |
-| claude.ai / Claude Desktop | Download this repo as a ZIP (**Code → Download ZIP**), then upload it in **Settings → Capabilities → Skills** |
-| With git | `git clone https://github.com/jpteam/hi-hub-skill ~/.claude/skills/hihub` |
+Pick the AI tool you use. It takes about a minute.
 
-Run the same `npx` command again to update. Add `--uninstall` to remove the skill. After installing, start a new session, then ask anything about HI Hub. In Claude Code you can also type `/hihub`.
+### Claude Code
 
-## Connect HI Hub MCP (hirers)
-
-In HI Hub, open **Settings → Connected apps**, copy the MCP URL, and follow the tab for your tool. For Claude Code:
 ```bash
-claude mcp add --transport http hihub --scope user '<MCP URL>'
-claude mcp login hihub
+npx hi-hub-skill
 ```
-`references/mcp-connect.md` has the steps for every tool.
 
-## What's inside
+This needs [Node.js](https://nodejs.org) 18 or newer. If your terminal says `npx: command not found`, install Node.js first.
 
-| File | What it covers |
+To install it for one project only, run this inside that project's folder:
+
+```bash
+npx hi-hub-skill --project
+```
+
+### Claude (claude.ai or the Claude desktop app)
+
+1. On this page, click **Code → Download ZIP**.
+2. In Claude, open **Settings → Capabilities**, find **Skills**, and upload the ZIP.
+
+### Codex, GitHub Copilot, Cursor, Gemini CLI and other AI tools
+
+Any tool that supports Agent Skills (`SKILL.md` files) can use it. Install it into the folder where your tool keeps skills:
+
+```bash
+npx hi-hub-skill --dir <your tool's skills folder>/hihub
+```
+
+For example: `npx hi-hub-skill --dir ~/.agents/skills/hihub`. Your tool's documentation says which folder it reads skills from.
+
+### ChatGPT
+
+ChatGPT can't load skills. Hirers can still connect ChatGPT to HI Hub so it can write job posts: see [Let your AI write job posts](#let-your-ai-write-job-posts-hirers).
+
+## Use it
+
+1. Start a **new** chat or session after installing.
+2. Ask about HI Hub in your own words. For example:
+   - "I'm a candidate. How do I get my first offer on HI Hub?"
+   - "My technical skill test won't start. What's wrong?"
+   - "When do I get paid for my approved timesheet?"
+   - "How do I add my team to our HI Hub company account?"
+   - "Walk me through posting my first job on HI Hub."
+3. In Claude Code you can also type `/hihub` to start the guide.
+
+For a bigger goal, the assistant shows a short checklist of the steps, then guides you through one step at a time. It tells you which steps only you can do yourself, such as paying, signing an offer, or publishing a job.
+
+## Let your AI write job posts (hirers)
+
+HI Hub MCP connects your AI tool to your HI Hub account. Your assistant can then draft a complete job post for you: the details, skills, a test and an AI interview.
+
+**Before you start:**
+- You need a **hirer** account.
+- An owner or admin of your company must turn on **Allow AI tool connections** in **Settings → Connected apps**.
+- Your plan must include **Jobs**.
+
+**Connect:**
+1. In HI Hub, open **Settings → Connected apps** and click **Copy MCP URL**.
+2. Pick your AI tool's tab on that page and follow its steps. For example, in Claude Code:
+   ```bash
+   claude mcp add --transport http hihub --scope user '<paste the MCP URL>'
+   claude mcp login hihub
+   ```
+3. Your browser opens HI Hub. Sign in, check what the tool is allowed to do, and click **Allow**.
+
+**Then ask**, for example: *"Create a job for a Junior Data Analyst in Chennai, 4 lakh a year, 1 year of experience, with an MCQ test and an AI interview."*
+
+**What it can't do:**
+- **It only creates drafts.** Your AI can't publish, close or delete a job. You review each draft and publish it yourself in HI Hub.
+- **It can't see your candidates** or their applications.
+- **You can stop it at any time.** Click **Revoke** in **Settings → Connected apps**, and the connection ends straight away.
+
+## Update or remove
+
+```bash
+npx hi-hub-skill               # update to the latest version (same command as installing)
+npx hi-hub-skill --uninstall   # remove it
+```
+
+If you installed with `--project` or `--dir`, add the same option to these commands.
+
+## Troubleshooting
+
+| Problem | Fix |
 |---|---|
-| `SKILL.md` | How the guide runs a conversation, the topic map, and the HI Hub MCP operator rules |
-| `references/journeys.md` | End-to-end paths for each role (first hire, first offer, getting paid, …) |
-| `references/platform.md` | Overview: roles, portals, the hiring lifecycle, glossary |
-| `references/guides/*.md` | One user guide per area of HI Hub |
-| `references/mcp-connect.md` | Connecting each AI tool, consent, tokens, revoking, connection errors |
-| `references/mcp-tools.md` | The 25 MCP tools, recipes, tool errors |
+| The assistant doesn't seem to know about HI Hub | Start a new session after installing, and mention "HI Hub" in your question. In Claude Code, type `/hihub`. |
+| `npx: command not found` | Install [Node.js](https://nodejs.org) 18 or newer, then try again. |
+| The installer says a folder "already holds something" | That folder has other files in it. Pick a different folder with `--dir`. Nothing was changed. |
+| HI Hub says AI connections are off | Ask an owner or admin of your company to turn on **Allow AI tool connections** in **Settings → Connected apps**. |
+| A problem with your HI Hub account itself | Contact HI Hub support at support@joinhihub.com. |
 
-The content is written from the HI Hub product spec (`docs/release-v2.4.0/product-spec/` in the `hi-hub` repo). When the product changes, update the matching guide.
+## Privacy
+
+The skill is a set of guides saved on your computer, and it sends nothing anywhere. Your AI assistant reads the guides to answer you.
+
+HI Hub MCP, if you connect it, only lets your assistant read and edit your job **drafts**, and only after you click **Allow**. You can revoke that access at any time.
+
+## Found a mistake?
+
+HI Hub changes over time. If a step or button name doesn't match what you see, please [open an issue](https://github.com/jpteam/hi-hub-skill/issues).
