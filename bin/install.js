@@ -30,7 +30,10 @@ const AGENTS = [
   ['continue', 'Continue', join(home, '.continue/skills'), [join(home, '.continue')]],
   ['augment', 'Augment', join(home, '.augment/skills'), [join(home, '.augment')]],
   ['trae', 'Trae', join(home, '.trae/skills'), [join(home, '.trae')]],
-].map(([id, name, skills, markers]) => ({ id, name, dest: join(skills, 'hihub'), found: markers.some(existsSync) }))
+].map(([id, name, skills, markers]) => {
+  const dest = join(skills, 'hihub')
+  return { id, name, dest, found: markers.some(existsSync), installed: isHihubSkill(dest) }
+})
 
 const USAGE = `Install the HI Hub skill into your AI coding assistants.
 
@@ -57,7 +60,7 @@ function fail(message) {
 }
 const tidy = (path) => (path.startsWith(home) ? '~' + path.slice(home.length) : path)
 
-const isHihubSkill = (dir) => {
+function isHihubSkill(dir) {
   const skill = join(dir, 'SKILL.md')
   return existsSync(skill) && /^name:\s*hihub\s*$/m.test(readFileSync(skill, 'utf8'))
 }
@@ -100,8 +103,10 @@ async function chooseTargets() {
   }
 
   console.log('Which AI assistants should get the HI Hub skill?\n')
-  AGENTS.forEach((a, i) => console.log(`  ${String(i + 1).padStart(2)}. ${a.found ? '✓' : ' '} ${a.name}`))
-  console.log('\n  ✓ = found on this computer')
+  AGENTS.forEach((a, i) =>
+    console.log(`  ${String(i + 1).padStart(2)}. ${a.found ? '✓' : ' '} ${a.name}${a.installed ? '  (already installed)' : ''}`),
+  )
+  console.log('\n  ✓ = found on this computer. Picking one that is already installed updates it.')
   const answer = await ask(
     found.length
       ? '\nPress Enter for the ✓ ones, or type numbers (e.g. 1 3 5), or "all": '
@@ -127,7 +132,7 @@ const done = new Map()
 let skipped = 0
 for (const { name, dest } of targets) {
   if (done.has(dest)) {
-    done.get(dest).push(name)
+    done.get(dest).names.push(name)
     continue
   }
   if (blocked(dest)) {
@@ -135,15 +140,18 @@ for (const { name, dest } of targets) {
     skipped++
     continue
   }
+  const updated = isHihubSkill(dest)
   rmSync(dest, { recursive: true, force: true })
   if (!has('--uninstall')) {
     for (const entry of ['SKILL.md', 'references']) cpSync(join(source, entry), join(dest, entry), { recursive: true })
   }
-  done.set(dest, [name])
+  done.set(dest, { names: [name], updated })
 }
 
-const verb = has('--uninstall') ? 'Removed from' : 'Installed for'
-for (const [dest, names] of done) console.log(`  ✓ ${verb} ${names.join(' and ')}  (${tidy(dest)})`)
+for (const [dest, { names, updated }] of done) {
+  const verb = has('--uninstall') ? 'Removed from' : updated ? 'Updated for' : 'Installed for'
+  console.log(`  ✓ ${verb} ${names.join(' and ')}  (${tidy(dest)})`)
+}
 if (done.size && !has('--uninstall')) {
   console.log('\nStart a new session in your assistant, then ask anything about HI Hub. In Claude Code you can also type /hihub.')
 }
