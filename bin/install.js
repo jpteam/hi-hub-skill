@@ -104,7 +104,7 @@ async function chooseTargets() {
 
   console.log('Which AI assistants should get the HI Hub skill?\n')
   AGENTS.forEach((a, i) =>
-    console.log(`  ${String(i + 1).padStart(2)}. ${a.found ? '✓' : ' '} ${a.name}${a.installed ? '  (already installed)' : ''}`),
+    console.log(`  ${String(i + 1).padStart(2)}. ${a.found ? '✓' : ' '} ${a.name}${a.found && a.installed ? '  (already installed)' : ''}`),
   )
   console.log('\n  ✓ = found on this computer. Picking one that is already installed updates it.')
   const answer = await ask(
