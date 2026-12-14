@@ -1,6 +1,6 @@
 {
   "name": "hi-hub-skill",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "HI Hub guide skill for AI agents: Claude Code, claude.ai, Codex, GitHub Copilot, Cursor, Gemini CLI and any tool that reads Agent Skills (SKILL.md). Guides candidates, hirers, vendors and institutions through HI Hub and HI Hub MCP.",
   "type": "module",
   "bin": {
