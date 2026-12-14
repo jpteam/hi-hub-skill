@@ -8,23 +8,24 @@ The skill acts as an orchestrator:
 2. It picks a route: a quick answer, a multi-step journey, connecting an AI tool, or doing the job-draft work through HI Hub MCP.
 3. It walks you through each step with the real menu and button names.
 
+## Works with
+
+Claude Code · claude.ai · Claude Desktop · OpenAI Codex · GitHub Copilot (VS Code) · Cursor · Gemini CLI · OpenCode · and any other AI tool that reads Agent Skills (`SKILL.md`).
+
+ChatGPT doesn't load skills. ChatGPT users can still connect HI Hub MCP (see below) and ask in their own words.
+
 ## Install
 
-**Claude Code (npm)**
-```bash
-npx hi-hub-skill               # for you: ~/.claude/skills/hihub
-npx hi-hub-skill --project     # for one project: ./.claude/skills/hihub
-npx hi-hub-skill --dir <path>  # any other skills folder, e.g. ~/.codex/skills/hihub
-```
-Run it again to update. Add `--uninstall` to remove the skill. Then start a new session, and ask anything about HI Hub or type `/hihub`.
+| Where | Command |
+|---|---|
+| Claude Code (you) | `npx hi-hub-skill` → `~/.claude/skills/hihub` |
+| Claude Code (one project) | `npx hi-hub-skill --project` → `./.claude/skills/hihub` |
+| Codex, Copilot, Cursor, Gemini CLI, OpenCode, any Agent Skills tool | `npx hi-hub-skill --dir <your tool's skills folder>/hihub`, e.g. `npx hi-hub-skill --dir ~/.agents/skills/hihub` |
+| Several tools at once, from GitHub | `npx skills add jpteam/hi-hub-skill` |
+| claude.ai / Claude Desktop | Download this repo as a ZIP (**Code → Download ZIP**), then upload it in **Settings → Capabilities → Skills** |
+| With git | `git clone https://github.com/jpteam/hi-hub-skill ~/.claude/skills/hihub` |
 
-**Claude Code (git)**
-```bash
-git clone https://github.com/jpteam/hi-hub-skill ~/.claude/skills/hihub
-```
-
-**claude.ai / Claude Desktop**
-Zip this folder, then upload the zip in **Settings → Capabilities → Skills**.
+Run the same `npx` command again to update. Add `--uninstall` to remove the skill. After installing, start a new session, then ask anything about HI Hub. In Claude Code you can also type `/hihub`.
 
 ## Connect HI Hub MCP (hirers)
 

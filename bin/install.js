@@ -4,11 +4,11 @@ import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const USAGE = `Install the HI Hub skill for Claude Code.
+const USAGE = `Install the HI Hub skill for Claude Code, Codex, Copilot, Cursor, Gemini CLI or any Agent Skills tool.
 
   npx hi-hub-skill               install for you (~/.claude/skills/hihub)
   npx hi-hub-skill --project     install for this project (./.claude/skills/hihub)
-  npx hi-hub-skill --dir <path>  install into any skills folder (e.g. ~/.codex/skills/hihub)
+  npx hi-hub-skill --dir <path>  install into any tool's skills folder (e.g. ~/.agents/skills/hihub)
   add --uninstall to remove it from that place instead`
 
 const args = process.argv.slice(2)
