@@ -1,6 +1,6 @@
 # HI Hub Guide for AI assistants
 
-This adds step-by-step help with [HI Hub](https://joinhihub.com) to your AI assistant: Claude, Codex, Copilot, Cursor and others.
+This adds step-by-step help with [HI Hub](https://joinhihub.com) to your AI assistants. One command installs it into Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Copilot and more.
 
 Ask a question in your own words, such as "I just signed up as a hirer, what do I do next?" or "How do I submit my timesheet?". The assistant figures out what you need and walks you through it, one step at a time, using the real menu and button names in HI Hub.
 
@@ -14,36 +14,44 @@ Ask a question in your own words, such as "I just signed up as a hirer, what do 
 
 ## Install
 
-Pick the AI tool you use. It takes about a minute.
-
-### Claude Code
+One command for every AI coding assistant on your computer:
 
 ```bash
 npx hi-hub-skill
 ```
 
+It finds the assistants you have and asks which ones should get the skill:
+
+```
+Which AI assistants should get the HI Hub skill?
+
+   1. ✓ Claude Code
+   2. ✓ Codex
+   3. ✓ Cursor
+   4.   Gemini CLI
+   5.   Antigravity
+   ...
+Press Enter for the ✓ ones, or type numbers (e.g. 1 3 5), or "all":
+```
+
+Works with Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, OpenCode, Windsurf, Droid (Factory), Cline, Amp, Kiro, Goose, Roo Code, Qwen Code, Continue, Augment and Trae.
+
 This needs [Node.js](https://nodejs.org) 18 or newer. If your terminal says `npx: command not found`, install Node.js first.
 
-To install it for one project only, run this inside that project's folder:
+**Other ways to install**
 
-```bash
-npx hi-hub-skill --project
-```
+| You want to… | Run |
+|---|---|
+| Skip the question and install into every assistant found | `npx hi-hub-skill --yes` |
+| Pick assistants by name | `npx hi-hub-skill --agent codex,cursor` |
+| Install into the current project only | `npx hi-hub-skill --project` |
+| Install into a folder of your choice | `npx hi-hub-skill --dir <path>` |
+| See every option and assistant name | `npx hi-hub-skill --help` |
 
 ### Claude (claude.ai or the Claude desktop app)
 
 1. On this page, click **Code → Download ZIP**.
 2. In Claude, open **Settings → Capabilities**, find **Skills**, and upload the ZIP.
-
-### Codex, GitHub Copilot, Cursor, Gemini CLI and other AI tools
-
-Any tool that supports Agent Skills (`SKILL.md` files) can use it. Install it into the folder where your tool keeps skills:
-
-```bash
-npx hi-hub-skill --dir <your tool's skills folder>/hihub
-```
-
-For example: `npx hi-hub-skill --dir ~/.agents/skills/hihub`. Your tool's documentation says which folder it reads skills from.
 
 ### ChatGPT
 
@@ -90,11 +98,11 @@ HI Hub MCP connects your AI tool to your HI Hub account. Your assistant can then
 ## Update or remove
 
 ```bash
-npx hi-hub-skill               # update to the latest version (same command as installing)
-npx hi-hub-skill --uninstall   # remove it
+npx hi-hub-skill@latest               # update: run the install again
+npx hi-hub-skill --uninstall          # remove it from every assistant that has it
 ```
 
-If you installed with `--project` or `--dir`, add the same option to these commands.
+To remove it from only some assistants, add `--agent`, for example `npx hi-hub-skill --uninstall --agent cursor`. If you installed with `--project` or `--dir`, add that option too.
 
 ## Troubleshooting
 
@@ -102,7 +110,7 @@ If you installed with `--project` or `--dir`, add the same option to these comma
 |---|---|
 | The assistant doesn't seem to know about HI Hub | Start a new session after installing, and mention "HI Hub" in your question. In Claude Code, type `/hihub`. |
 | `npx: command not found` | Install [Node.js](https://nodejs.org) 18 or newer, then try again. |
-| The installer says a folder "already holds something" | That folder has other files in it. Pick a different folder with `--dir`. Nothing was changed. |
+| The installer says a folder "holds something that is not the hihub skill" | That folder already has other files, so the installer left it alone. Pick a different folder with `--dir`. |
 | HI Hub says AI connections are off | Ask an owner or admin of your company to turn on **Allow AI tool connections** in **Settings → Connected apps**. |
 | A problem with your HI Hub account itself | Contact HI Hub support at support@joinhihub.com. |
 

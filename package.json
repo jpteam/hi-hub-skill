@@ -1,7 +1,7 @@
 {
   "name": "hi-hub-skill",
   "version": "1.0.2",
-  "description": "HI Hub guide skill for AI agents: Claude Code, claude.ai, Codex, GitHub Copilot, Cursor, Gemini CLI and any tool that reads Agent Skills (SKILL.md). Guides candidates, hirers, vendors and institutions through HI Hub and HI Hub MCP.",
+  "description": "HI Hub guide skill for AI coding assistants. One command finds Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Copilot, OpenCode, Windsurf and more, and installs into the ones you pick.",
   "type": "module",
   "bin": {
     "hi-hub-skill": "bin/install.js"
@@ -12,19 +12,22 @@
     "bin/"
   ],
   "scripts": {
-    "test": "rm -rf .t && node bin/install.js --dir .t/hihub && node bin/install.js --dir .t/hihub && test -f .t/hihub/references/guides/09-timesheets.md && ! node bin/install.js --dir .t 2>/dev/null; s=$?; rm -rf .t; exit $s"
+    "test": "sh test.sh"
   },
   "keywords": [
-    "hihub",
     "agent-skills",
-    "skill",
+    "antigravity",
     "claude",
     "claude-code",
     "codex",
-    "github-copilot",
     "cursor",
     "gemini-cli",
-    "mcp"
+    "github-copilot",
+    "hihub",
+    "mcp",
+    "opencode",
+    "skill",
+    "windsurf"
   ],
   "repository": {
     "type": "git",
