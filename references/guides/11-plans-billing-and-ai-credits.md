@@ -7,7 +7,6 @@ Hirer companies pay HI Hub through one subscription per organization. The plan o
 - How plans and access work (all roles should know this)
 - Hirer: see your plan, choose or change a plan, pay by card, coupons, cancel, resume, update the card, invoices, AI credits
 - Candidate, Vendor, Institution: what applies to you
-- Admin: plans, pricing, rollout, coupons, AI credits, subscribers, AI costs, hiring fees
 - Rules and limits
 - Common problems
 
@@ -170,84 +169,6 @@ AI credits are what the organization spends when it uses a credit-charged AI fea
 - A Candidate sees a **Hirer's** plan only indirectly: a Hirer without an Active paid plan sees locked (masked) candidate profiles.
 - The mobile app has no billing screens.
 
-## Admin
-
-All routes need an Admin account. A non-admin is redirected.
-
-### Subscription plans: `/admin/billing/plans`
-
-1. Open **Subscription plans**. Rows show plan and description, code, status, countries, active subscribers, and the actions **Edit** and **Subscribers**.
-2. Search by name or code (searches in the browser). Empty states: "No plans yet." and "No plans match this search." Pages of 25, 50 or 100.
-3. **Create plan** opens `/admin/billing/plans/new`. Fields:
-   - Code: 2 to 32 characters, lowercase letters, digits, underscores, starting with a letter. The code can never be changed later.
-   - Name: 1 to 64 characters. Description: up to 160. Badge: none, POPULAR, BEST_VALUE or LAUNCH_OFFER. Sort order: a whole number from 0 (decides card order and which change is an upgrade).
-   - Modules: pick from the Hirer module list. Included AI credits: one whole number from 0 (up to 1,000,000).
-   - Fields validate when you leave them. Success: "Admin created plan <name>." and you land on the Pricing tab.
-4. **Edit** opens `/admin/billing/plans/:planId` with tabs Basic, Features, Pricing, Rollout. The Free plan shows only Basic and Features. There is no Trial tab.
-   - **Basic:** name, description, badge, sort order; code is read-only; Save works only after a change. "Admin updated plan <name>." Renaming refreshes the Stripe product.
-   - **Features:** modules, included AI credits and hiring fees. Changes to modules apply at once to every current subscriber. New credit amounts apply at each subscriber's next grant or top-up. "Admin updated features for <name>."
-   - **Pricing:** see next section.
-   - **Rollout:** Archive and Disable, see below.
-
-### Pricing tab
-
-1. The "All countries" row is always first. It has an Available switch, a currency selector, Price and Original price (the yearly price). It applies to every country that has no own entry. A country's own row wins over it.
-2. **Add country** adds a row (switched off, empty prices). Enter a price and switch it on. The country's currency is fixed by the currency set for that country (set a country's currency before its prices).
-3. Rules: price must be above zero ("Enter a price above zero."), and the Original price must be higher than the price ("Original price must be above the current price."). Only the yearly (term 1) price is accepted.
-4. Nothing is written until you press **Save** on the row. Save is enabled only when the row differs from what is saved. Saving a switched-on row saves the price, then makes the country visible; switching off hides the country then turns the price off. Toasts: "Admin saved <country> price.", "<country> available.", "<country> hidden." Failures: "We couldn't save the price.", "We couldn't save availability.", "We couldn't turn off the price." and Save retries both writes.
-5. Changing a currency clears the price boxes. A drawer "Save <country> pricing in <code>?" appears only if subscribers would end; confirming queues their cancellation. Toast: "Admin set <country> currency to <code>."
-6. **Impact check:** on Save, the page counts affected subscribers. With 0 it saves at once. With N above 0 a drawer "Save <country> pricing?" reads "N subscribers will end at their period end and get an email to resubscribe." with Cancel and Save. If the check fails: "We couldn't check who this change affects. Nothing was saved." Remove country behaves the same ("Remove <country> pricing?"; failure "We couldn't check who this change affects. Nothing was removed.").
-7. What ends subscribers (at their period end, with a one-time email, no automatic undo): adding a country price for a plan, switching a country price off, switching the All countries price off, and changing the All countries currency. A same-currency price change ends nobody: existing subscribers move to the new price at their own next renewal and the Hirer owner is told ("Plan price update scheduled").
-8. Removing a country keeps existing subscribers renewing on their current currency unless one of the rules above applies.
-
-### Rollout tab: Archive and Disable
-
-- **Archive:** asks for a reason (1 to 500 characters). Archived plans are no longer offered; existing subscribers keep billing. "Admin archived plan <name>." Archive is final and disabled on an archived or disabled plan.
-- **Disable:** asks for a reason and for you to type the plan code ("Type "<code>" to confirm."). Disabled plans cannot be bought, and every live subscriber is scheduled to cancel at the end of their period with an email. Disabled is final. On a disabled plan the button reads **Retry cancellations** (nobody is emailed twice). Success reports how many cancellations are still in progress; failure: "We couldn't disable the plan."
-- The Free plan cannot be hidden or priced per country.
-
-### Hiring fees on a plan
-
-- A plan's Features include hiring fees: full-time and intern, each for standalone and vendor candidates, each row as a percent of salary (up to two decimals) or months of salary (multiples of 0.5, above 0). An incomplete block cannot be saved. No contract commission or vendor share is set on a plan.
-- When you save a change to a plan's hiring fees, the owners of Hirer organizations on that plan are told by email and push. Contracts already signed keep their saved terms.
-- To set a fee for one Hirer organization: Admin Organizations → open the organization's drawer → **Hiring fees** (**Fees & plans** after approval). A row left empty uses the plan fee. Saving changes sends the organization owner a notice (not while unapproved).
-- When approving a pending Hirer or Vendor organization, a drawer opens first: the Hirer gets plan allotment (which paid plans they may choose), then Hiring fees; the Vendor gets the Contract commission field. If saving or approving fails, the organization stays pending and the drawer shows the error.
-- Contract commission (not a plan setting): a vendor's rate is on its Admin Organizations row (**Vendor contract commission**), an institute's on the institution row (**Institution contract commission**), a candidate's on Admin Candidates. Empty means the default 20 percent. 0 to 100, up to two decimals. Changing an effective rate notifies the candidate or vendor owner; it applies to offers sent afterwards, not to running contracts or offers already sent. "Replace custom rates" on an institution sets every candidate of the institution to the default, with no undo.
-
-### Coupons: `/admin/billing/coupons`
-
-1. Rows show the first promotion code, discount, duration, plans, scope (Countries and Organizations), redemptions and status. A repeating coupon reads "For <n> payments". Empty: "No coupons yet". 25 per page.
-2. Row actions: **Pause** (on Active), **Resume** (on Paused), **Archive** (any non-archived coupon). Archive has no confirmation and cannot be undone. Toast "Admin <paused|resumed|archived> coupon <name>."
-3. New coupon: name and code are required (code is upper-cased). Percent coupons need a value from 1 to 100 and may name countries (none means all). Any coupon may name Hirer organizations (none means all); the Organizations picker lists every organization until you select countries, then only organizations in those countries. Changing countries drops picked organizations outside them, with a toast saying how many.
-4. Fixed-amount coupons take one country (amount in that country's currency) or "Subscribers on the All countries price" (amount in the All countries price currency; countries may optionally limit it). If the plan has no All countries price you see "Set an All countries price for this plan before creating a fixed-amount coupon for all countries." If plans differ: "The selected plans have different All countries currencies. Pick plans that share one."
-5. Duration: once (first payment only), repeating (needs a number of payments and exactly one plan; "This coupon is eligible for <n> continuous <plan> payments."), or forever. There is no billing-term choice.
-6. Limits: per-organization limit (default 1), global max redemptions, and **Expires at**. Success: "Coupon created." A taken code shows an error. No screen adds a second code to a coupon.
-
-### AI credits: `/admin/billing/credits`
-
-The sidebar item for this page is hidden while the credit UI is off, but the URL still opens.
-
-1. Two cards: **Credit packs** and **AI action costs**.
-2. Packs: name, credits, validity in months, status, price count. **New pack** ("Admin created credit pack <name>."), edit (name, credits, validity), archive or restore, and per-country prices (above 0, in the country's currency). A pack edit does not change packs already bought or purchases in progress. If no action costs more than 0, a warning shows "Hirers can't see credit packs yet."
-3. Action costs: action code, label, credits, Active switch, **Save** (enabled after a change). "Label is required." and "Credits must be a whole number, 0 or greater." Add an action with a code of lowercase letters, digits and underscores starting with a letter (2 to 64 characters). Do not switch off `candidate_filter_chat`: the filter chat then fails.
-
-### Subscribers: `/admin/billing/subscriptions`
-
-Read-only list (no nav item; reached from a plan's **Subscribers** link). Columns: organization (with owner email), plan, country, status, "Renews". Search by organization name or any member email; filter by plan, status, country; **Clear** resets. 25 per page, newest update first. Empty: "No subscribers yet." / "No subscribers match these filters." On narrow screens only search shows. Changing a plan or canceling for a subscriber is not available on screen.
-
-### AI costs: `/admin/ai-costs`
-
-1. Filters (kept in the address): from and to dates (default last 30 days; from cannot be after to), segment, actor type, feature, provider, model, organization, user, country, and the breakdown view. **Clear** removes filters.
-2. Top tiles: total cost, AI calls, users, cost per user. A row of attention notes shows unpriced calls and estimated live-session usage when above 0.
-3. Cost by day chart ("No AI calls in this range." when empty), cost by segment (click to filter), and a breakdown by organizations, features, providers, models, users, countries or actor types (click a row to filter).
-4. Cost is attributed to the payer: a non-candidate user counts against their organization (segment hirer, vendor, institution or platform); a candidate with an active vendor engagement counts against that vendor; a standalone candidate enrolled in an institution counts against it; others are "standalone". Calls with no country show as "Unknown region".
-5. Failure: "AI costs could not be loaded" with the server message. Model prices and repricing have no screen.
-6. Some AI uses are not counted here (blog and UI translation, community image safety, moderation labelling).
-
-### Course purchases: `/admin/billing/course-purchases`
-
-Table of Date, Candidate, Course, Amount, Status (Paid, Failed, Refunded), Payment ref; status filter; 25 per page. Refunds are made in the Stripe dashboard ("A refund closes the course for the Candidate.").
-
 ## Rules and limits
 
 - One subscription and one credit balance per organization, shared by all its Hirer users.
@@ -261,7 +182,6 @@ Table of Date, Candidate, Course, Amount, Status (Paid, Failed, Refunded), Payme
 - Spending order for credits: plan first, then soonest-expiring pack. A refund of a payment does not restore spent credits. Plan credits expire at renewal; pack credits at their validity end.
 - A coupon: one per subscription, no stacking, queued for next renewal when applied to a live plan; must be valid for the country, plan, term and (for fixed amounts) currency.
 - Invoices list 10, 25 or 50 per page.
-- Admin plan code is immutable; archive and disable are final.
 - The mobile app has no billing, plan or credit screens.
 
 ## Common problems
@@ -294,7 +214,3 @@ Table of Date, Candidate, Course, Amount, Status (Paid, Failed, Refunded), Payme
 | "No credit packs are on sale in your country yet." | No pack is priced for your country, or no AI action costs credits | Contact support |
 | Invoice list empty ("No invoices yet.") | No paid invoice exists yet | Pay first; abandoned zero-total checkouts do not list |
 | Candidate profiles appear masked | The organization is not on an Active paid plan | Pay or fix the card so the subscription is Active |
-| Admin: "Enter a price above zero." / "Original price must be above the current price." | Price validation | Fix the values |
-| Admin: price refused for currency mismatch | A country price must use that country's currency | Set the country's currency first |
-| Admin: Pricing tab missing for a plan | The Free plan has no Pricing or Rollout tab | Edit paid plans only |
-| Admin: "We couldn't check who this change affects. Nothing was saved." | The impact check failed | Retry Save |

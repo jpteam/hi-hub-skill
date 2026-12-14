@@ -7,7 +7,6 @@ Community is one shared feed that every HI Hub role uses: candidates, hirers, ve
 - Key ideas
 - All signed-in members (Candidate, Hirer, Vendor, Institution): web
 - Candidate: mobile app
-- Admin
 - Visitors (signed out)
 - AI features
 - Rules and limits
@@ -155,26 +154,6 @@ The app is candidate-only. Community is at `/community` in the app.
 11. On opening Community, an unread moderator warning appears in a sheet that cannot be dismissed; press "I understand" to continue.
 12. Shared post links (`/community/:id`) open in the app on Android 12 and later and with Universal Links on iPhone; if signed out you land on the sign-in screen and the post is not reopened after sign-in. Tapping a community notification in the app only marks it read; it does not open the post.
 
-## Admin
-
-Admins can read the feed, see who reacted, search, remove any post or comment, and moderate. They cannot post, comment, react, vote, save, report or block (the composer and those buttons are hidden or disabled; the comment box says "Moderators cannot comment").
-
-### Moderation queue
-
-Admin menu, Moderation queue (`/admin/community-queue`; `/admin/content` redirects here). Report notifications open this page. Three tabs:
-
-1. "Post reviews": posts that are held, in review, or published but flagged for review, oldest first. Each shows author (for organization posts, "Posted by <name>"), time, channel, report count, a "Held" or "In review" badge, the text and an evidence block (verdict, time taken, which checks fired and their scores, or "No cascade run recorded for this content.").
-2. "Held comments": held and in-review comments with the post they reply to. Empty: "No comments are held or in review right now."
-3. "Shadow flags": published posts that a monitoring-only classifier scored above its threshold, with a "Shadow <score>" and a stance select. If the classifier is off the tab says "The shadow list did not load".
-4. Actions on each item: "Publish" (labelled "Keep published" for a published review item), "Remove", "Warn author" (needs a non-empty note up to 512 characters; the post stays up and the author is warned in-app) and "Dismiss reports" (only if the item has open reports). Publish and Remove act immediately with no confirmation. "Use my decision as training data" is ticked by default.
-5. Effects: Remove closes open reports as content removed; Publish closes them as dismissed; Warn closes them as user warned. If the item changed since you opened it you see "This item changed since you opened it. It is now <state>. Reload the queue and decide again." Failure: "The moderation action did not apply."
-6. States: "Nothing waiting" / "No posts need review right now."; "The queue did not load".
-7. Reported-but-cleared posts, and Hold, Restore, and "Queue for review" actions, have no button in the page, and removed posts are not listed (although the Remove confirmation says you can restore from the queue).
-
-### Community analytics
-
-`/admin/community-analytics`. Pick 7, 30 (default) or 90 days. Tiles: Active members, Posts, Comments, Reactions. A table lists up to 50 members with posts, comments, reactions, total and last active. Empty: "Nobody posted in this window" with "Widen the window to see earlier activity." Error: "Community analytics did not load".
-
 ## Visitors (signed out)
 
 1. Open `/community` while signed out (or add `?public=1`). You see only published public posts, with channel tabs, Latest and Top sort, and a "Posts tagged" chip for `?tag=`. There is no search box and no "For you".
@@ -234,7 +213,4 @@ None of these charge credits to users.
 | A report did not hide the post | Reports do not hide posts; moderators review them | None needed. Block the member if you do not want to see them. |
 | "You cannot report your own content." | You cannot report yourself | Delete your own post if you want it gone. |
 | Blocked someone but they still see my posts | Blocking is one-way | Settings, Community lets you unblock; use report for abuse. |
-| Admin: Reactions, Like or Comment are disabled | Admins are read-only in the community | Use the moderation queue to act. |
-| Admin: "This item changed since you opened it..." | Someone else or a new check changed the item | Reload the queue and decide again. |
-| Admin: Shadow flags says "The shadow list did not load" | The monitoring classifier is off or unavailable | Use Post reviews instead. |
 | Poll voters list not available | Only the poll's author can see it | Ask the author. |

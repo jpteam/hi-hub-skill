@@ -23,9 +23,7 @@ Out of scope here: sign-up, OTP, sign-in, password recovery and face switching (
   - Agreement details page
 - Vendor
 - Institution
-- Admin
-  - Agreements workspace (`/admin/agreements`)
-  - Invites sent by admins
+- Invites sent by admins
 - Notifications and emails
 - AI features (what they do, cost)
 - Rules and limits
@@ -350,27 +348,6 @@ Route: `/signup/institution-onboarding`. Same as vendor except:
 
 ---
 
-# Admin
-
-## Agreements workspace (`/admin/agreements`)
-
-Four tabs (kept in the address): **Terms and Conditions Templates**, **SoW Templates**, **Terms and Conditions Agreements**, **SoW Agreements**. An unknown tab value resets to the first.
-
-Templates tabs:
-1. Empty: "No Terms and Conditions template yet" with **Author the first template**. Otherwise **Add template (v{n}.0)** opens a side sheet; Create shows "Template {n}.0 created as a draft". A template starts as an inactive draft.
-2. Version chips show Current, Draft, Published, signature count and grace days.
-3. A draft opens a rich editor with tables, variable buttons (USER_NAME, USER_EMAIL, MSA_VERSION, SIGN_DATE, TYPED_SIGNATURE) and an "Auto-sign after (days)" field of 1 to 90. Saving over another admin's change: "Another admin saved this draft first. Reload before editing."
-4. **Publish** saves, asks for grace days (0 to 90, default 7) and confirms "Publishing is permanent". Success: "Version x.y published". An unknown `{{TOKEN}}` in the text is refused with the server error. A published version is read-only: "Read only. Version x.y is published. N signatures are bound to this exact text." Edit (creates v{next}) asks to confirm a new draft version seeded from the current text.
-5. **Make this the active Terms and Conditions** asks to confirm; the other family is deactivated in the same step. A family needs a published version to be activated.
-6. A red strip "No Terms and Conditions is active. All signups are blocked." shows when none is active (in practice users are let through without signing when there is no active template).
-7. Publishing a version of the active family, or first activating one, immediately notifies every signer of an older version (admins excepted) and starts their grace period. No version with signatures can be deleted or archived.
-8. SoW Templates mirror this with variant sub-tabs marked Missing when no template exists for a variant.
-
-Agreements tabs (signed lists):
-- Search signer or organization (after 500 ms); filter by party, version, signed dates and Show superseded (on by default). Rows show signer, party, organization, **Signed** or **Auto-signed**, template (Legacy when unpinned), signed at, PDF status and a document cell. Page sizes 25, 50, 100; sorting applies to the loaded page only.
-- **PDF** opens a fresh signed link (valid 10 minutes) in a new tab; failure: "Could not open the agreement PDF". **Regenerate** shows for rows whose PDF is not READY and reports "Agreement PDF regenerated" or "Could not regenerate the agreement PDF".
-- States: "Failed to load Terms and Conditions." with Retry; "No signed Terms and Conditions yet"; "No Terms and Conditions match your filters". On narrow screens only the search filter shows.
-
 ## Invites sent by admins
 
 Admins send an owner invite to a Hirer, Vendor or Institution from Admin, Invites (module 17 owns the page). The invite email links to `/signup?invite=<token>`; the invited owner signs up with the matching email and skips the OTP, and sees a "Create account" step first in the wizard. An existing user or a still-valid pending invite to the same email is refused (duplicate). A pending invite that has expired does not block a new one: sending again issues a new link with a fresh 7-day expiry and the old link keeps failing as expired. A mismatched email or invalid token falls back to ordinary OTP sign-up.
@@ -413,7 +390,6 @@ Bulk institution invites: admin uploads a CSV with headers name, email, program,
 - Voice setup: save needs a title, skills, jobs and education; no limit on jobs or courses.
 - App onboarding progress is kept 7 days.
 - Team: only ADMIN or OWNER removes members or edits faces; you cannot remove yourself or the last member.
-- Admin template rules: only a draft with no signatures can be edited; publishing is permanent; a template body may use only allowed formatting and known variables.
 
 # Common problems
 

@@ -10,7 +10,6 @@ Hirers see invoices, vendors see receivables, candidates see earnings and statem
 - Candidate (web and app): Earnings, statements, payout account
 - Hirer: Invoices
 - Vendor: Invoices, payout account
-- Admin: Invoices, generate, settle, Finance dashboard
 - Rules and limits
 - Common problems
 
@@ -171,49 +170,6 @@ Click **Download PDF**. The button reads "Generating..." while it works, then "I
 4. If your organization's GSTIN was read from a verification document, the saved GSTIN is that value and a different one is rejected.
 5. Click **Save payout account**. You see "Payout account saved successfully." Details are self-declared; no verification step exists.
 
-## Admin
-
-### Invoices list
-
-1. Sidebar, section FINANCE, open **Invoices** (`/admin/invoices`).
-2. Toolbar: search ("Search by invoice number, party name or org ID" — a number matches the invoice id only, not an organization id), **Status** (Draft, Pending approval, Approved, Hirer settled, Platform settled, Void), **Direction** (Hirer-facing, Vendor payable, Candidate payable), a billing month picker, and **Generate invoices for month**. Filters are hidden on narrow screens.
-3. Columns: Invoice, Party, Type (Payable for hirer invoices; Receivable for payout invoices), Direction, Billing month, Total, Status, Actions. Total is the grand total including GST or net of TDS where stored. Sort on Invoice, Direction, Billing month, Total or Status. 25, 50 or 100 per page.
-4. Click a row for a drawer: status pill, settled date, **Download PDF** (the only place an admin gets a PDF), the printable (for a payout invoice the payee as From with masked PAN or GSTIN, platform as Bill-to), a "Fee applied" summary when the invoice stored a fee, and the timesheet issue banner for hirer invoices.
-
-### Generate invoices for a month
-
-1. Click **Generate invoices for month**.
-2. Choose the billing month (defaults to the current month; the form wants `YYYY-MM`), optionally an organization (first 200 organizations; default all), and optionally tick "Also sweep uninvoiced timesheets from prior months".
-3. Click the submit button. Success: "Generated N invoices, M supplements, appended lines to K invoices" or "No new invoices — N orgs processed, nothing eligible." If some hirers were skipped: "Skipped N org(s) (see audit log for reasons)". Failure: "Failed to generate invoices".
-4. Run it only after the month's timesheets are approved. The screen does not show skip reasons or past runs. Any six-digit month is accepted, including future months.
-
-### Mark a hirer invoice settled
-
-1. On an Approved hirer invoice, click **Mark settled**. The slide-over "Mark hirer-settled" confirms the hirer settled off-platform and that this does not dispatch payouts. Add optional notes (up to 2000 characters).
-2. Confirm. You see "<number> marked hirer-settled". The button shows "Saving…" while working.
-3. Do this only after the hirer's payment has arrived. It cannot be undone and sends no notification.
-
-### Settle a payout invoice (vendor or candidate)
-
-1. On an Approved vendor or candidate invoice, click **Settle**. The slide-over "Settle counterpart invoice" says the platform has paid the vendor or candidate off-platform and the invoice moves to Platform settled. Add optional notes.
-2. Confirm. You see "<number> settled". The payee gets a payout notice.
-3. Check that the payee has actually been paid first. The screen does not check that the hirer paid, and it does not need a payout account on file. The amount shown is the ex-tax total, not the figure that moves through the bank (the hirer invoice includes GST, a payee invoice has TDS withheld).
-4. Using Mark settled on a payout invoice, or Settle on a hirer invoice, fails with `INVOICE_INVALID_TRANSITION`; so does either action on an invoice that is not Approved.
-5. A settlement stamps the time and your id, adds notes to the invoice, logs a status event and marks the invoice's timesheets as settled.
-
-### Invoice detail page
-
-`/admin/invoices/:id` shows the number, status, a Receivable badge on payout invoices, links to the parent (supplement) and the paired counterpart invoice, **Line items**, an **Audit log** (actors may show as "User #id"; system events as "User #null"), Details dates, a Generation note ("Auto-issued (born Approved) — no admin approval was required.") and a "Fee applied" card. An Approved invoice shows one button: **Settle** or **Mark Hirer-Settled**. Unlike the list, it acts immediately with no confirmation and no notes. There is no PDF button on this page.
-
-### Finance dashboard
-
-1. Sidebar, section FINANCE, **Finance Dashboard** (`/admin/finance`).
-2. Period control: Today (last 24 hours), 7d, 30d (default), Quarter, Year. If more than one currency exists, a currency selector appears (first alphabetically by default); amounts are never converted.
-3. Six tiles: Cash invoiced, Received (with % collected), Commission earned (with take-rate), Payouts owed, Outstanding, Overdue invoices.
-4. Panels: cash-flow trend (invoiced vs received; by day for spans up to 60 days, else by month), "Cash flow by organization" (top 8), "Overdue receivables" (invoice, organization, due date, days late; up to 500), "Collection rate by currency" and "Ageing buckets" (0-15, 16-30, 31-60, over 60 days).
-5. Errors: "Finance data could not be loaded" with **Retry**.
-6. Reading it carefully: Cash invoiced and the trend count both hirer and payout invoices and exclude GST, so they overstate what a hirer owes. Payouts owed reads only legacy payout rows and is usually zero. Overdue includes unpaid payee invoices past the 21st, shown with "Unknown organization". Do not treat these totals as exact net receivables. There is no export and no custom date range control.
-
 ## Rules and limits
 
 - Monthly run: 7th at 00:05 India time, for the previous month. Manual runs by admins only.
@@ -250,11 +206,5 @@ Click **Download PDF**. The button reads "Generating..." while it works, then "I
 | Vendor: printed PDF total is higher than my receivable | The vendor printable adds GST in the browser | Use "Amount receivable" in the list |
 | Vendor: cannot open or save payout account | Only an organization Owner or Admin can | Ask an Owner or Admin |
 | Vendor KPI totals look wrong | KPIs sum only the current page and mix currencies | Filter by month and check currency per row |
-| Admin: `INVOICE_INVALID_TRANSITION` | Wrong button for the invoice type, or invoice is not Approved | Hirer invoice: Mark settled. Payout invoice: Settle. Only Approved invoices can be settled |
-| Admin: "Failed to generate invoices" | A server error | Retry; a hirer can be skipped if another run was working on it at the same moment |
-| Admin: "Skipped N org(s)" after a run | A hirer was busy or failed; reasons are not shown on screen | Run again for that organization |
-| Admin: generation for a second currency fails for a hirer | A hirer with approved work in two currencies in one month can collide on the invoice number and be skipped | Escalate to engineering |
-| Admin: audit log shows "User #null" | System-created events have no user | Expected for auto-issued invoices |
-| Admin: finance totals look too high | Totals include both hirer and payout invoices and exclude GST | Use the invoice list for exact figures |
 | Invoice amounts in notifications look 100 times too small for JPY | Admin notification text divides by 100 for every currency | Use the invoice itself |
 | Download PDF: "Failed to generate invoice PDF" | Browser could not render the page | Retry, try another browser, or scroll through the invoice first |

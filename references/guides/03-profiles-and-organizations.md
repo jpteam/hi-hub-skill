@@ -9,7 +9,6 @@ This guide covers what HI Hub shows about a person and about an organization: th
 - Vendor: personal profile, Campus page, skill groups (departments), bench
 - Institution: personal profile, Campus page
 - Organization verification documents (Hirer, Vendor, Institution)
-- Admin
 - Viewing other people and companies (any signed-in role)
 - Second identity (face) toggle
 - Rules and limits
@@ -269,12 +268,6 @@ Applies to Hirer, Vendor and Institution organizations. Only the owner or an adm
 - Settings, **Verification** tab (any active member): Approval status (Pending review, Approved, Not approved with "Reason: {reason}") and Organization identity tiles with the source document and date. No document list, no upload and no View file here. If load fails: "Verification details did not load" with Try again.
 - HI Hub staff compare what you entered with what the document says and approve or reject. When approved, document files are deleted; the details read from them are kept.
 - Rejection keeps the files so you can see the reason and fix.
-
-## Admin
-
-- Admins see every field of any candidate profile and company page. Open any profile or company with the admin option (`?admin=1`) for admin actions (approve, reject with reason, suspend, face toggles); these are covered in the platform admin guide (`17-dashboards-and-admin.md`).
-- In the Review documents drawer admins see verification status, a "Compare details" table (Field, Entered, From document: Matches, Differs, Not on document), the document cards with View file, and warnings. After approval it reads "Document files were deleted when this organization was approved. The details read from them are kept."; with nothing uploaded it shows "No documents".
-- Admin can see candidate flags, banned status and latest assessment, which others cannot.
 
 ## Viewing other people and companies (any signed-in role)
 

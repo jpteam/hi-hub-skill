@@ -136,7 +136,7 @@ Other pages: Students `/institutions/candidates`, Invites `/institutions/invites
 
 ## Admin
 
-HI Hub staff only. The admin console covers dashboards, candidates and organizations (moderation and suspension), catalogs, invites, agreements, the assessment question bank and builder, the courses builder, billing plans, coupons, AI credits and AI costs, finance and invoices (marking settlements), the community moderation queue, announcements, the activity log and feature flags, including switching HI Hub MCP off for everyone. Admins cannot connect an AI tool through HI Hub MCP.
+The admin console is for HI Hub staff and is not covered by this guide. Admins cannot connect an AI tool through HI Hub MCP.
 
 ## How the pieces connect (the hiring lifecycle)
 

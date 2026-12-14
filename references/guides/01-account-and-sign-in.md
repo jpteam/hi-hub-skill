@@ -11,7 +11,6 @@ Onboarding after sign-up, the Master Service Agreement, `/pending-approval`, inv
 - Candidate (website): Settings
 - Candidate (mobile app)
 - Hirer, Vendor, Institution: Settings and faces
-- Admin: sign-in, Settings, deletion requests
 - Rules and limits
 - Common problems
 
@@ -239,20 +238,6 @@ Same flow as the website: a card with a red "Request account deletion" button, a
 3. A face you are not allowed to use is refused. After switching, a page reload may show the home of your account's default role while your session still uses the switched face; if a screen looks wrong, switch again.
 4. The mobile app has no face switcher.
 
-## Admin: sign-in, Settings, deletion requests
-
-- Admin signs in at `/login` with email and password or an existing provider link; Admin accounts cannot be created by sign-up or by a provider.
-- Settings `/admin/settings` tabs: General, Security, Social Logins, Integrations, Feature Flags, Notifications, Team. Social Logins lets an Admin connect providers. The Security tab shows toggles (MFA for admins, MFA for hirers, password complexity, session IP lock, suspicious login alerts) but they do not change sign-in behaviour today; sign-in rules stay at 8 characters with no MFA or IP lock. There is no language control and no delete-account section.
-
-### Review account deletion requests: `/admin/account-deletion-requests`
-1. Tabs: Pending (default), Approved, Closed (rejected and cancelled together). Tab, page and page size (25, 50, 100) are kept in the address.
-2. Pending columns: Candidate, Email, Submitted, Actions. Approved: Candidate, Email, Submitted, Decided on, Decided by (name and role). Closed: adds Outcome (Rejected or Cancelled).
-3. Approve: click Approve. A confirmation names the Candidate and email and states erasure is permanent; the button reads "Approve and erase". On success: "Approved. <name>'s account was erased." The Candidate's sessions end immediately and their community content is hidden; the rest of the erasure runs in the background.
-4. Reject: click Reject. It acts at once with no confirmation and no reason: "Rejected <name>'s deletion request."
-5. Errors: already decided: "This request was already decided. The list has been refreshed."; missing: "This request no longer exists."; approving your own request: "You cannot approve the deletion of your own account"; if erasure cannot be queued the approval fails, nothing is erased, and the request stays Pending ("We couldn't approve this request. Try again.").
-6. On the Approved tab, the Candidate and Email columns show the name and email as they were before erasure.
-7. Load error: "Failed to load deletion requests: <message>" with Retry. Empty Pending: "When a candidate asks to delete their account, the request appears here for review."
-
 ## Rules and limits
 
 - Email code (sign-up, forgot password): 6 digits, 10 minutes, 5 wrong tries then the code is cleared and you must request a new one.
@@ -267,7 +252,6 @@ Same flow as the website: a card with a red "Request account deletion" button, a
 - You cannot disconnect a provider while you have no password.
 - A disconnected provider cannot sign you in by email match until you reconnect it from Settings.
 - Account deletion: Candidates only; one open request at a time; typed name must match; no grace period after approval; rejected or cancelled requests can be re-filed.
-- Admin deletion queue: Admin cannot approve their own request.
 - Languages: English, Japanese, Kannada, Tamil, Hindi, Telugu, Bengali; account language applies at sign-in only.
 - The app refuses every non-Candidate account.
 

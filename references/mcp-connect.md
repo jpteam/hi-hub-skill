@@ -13,8 +13,7 @@ All of these must be true, or the connection is refused:
 
 In HI Hub, go to **Settings → Connected apps**. The first card, **Connect an AI tool**, has a **Copy MCP URL** button and a tab for each AI tool, with the URL already filled in. This is the reliable source for every environment.
 
-- Team dev environment: `https://dev-mcp.joinhihub.com/mcp`, used with the web app at `https://dev.joinhihub.com`.
-- Don't guess any other host. If the card says the URL isn't set up yet, that environment has no MCP yet.
+Don't guess a URL. If the card says the URL isn't set up yet, HI Hub MCP isn't available there yet.
 
 ## Steps for each tool
 

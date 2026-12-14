@@ -7,7 +7,6 @@ The public site is everything anyone can open without signing in: the landing pa
 - Visitors: landing page, language, contact form, blog, legal pages, docs, not-found page
 - Candidate: Help page
 - All roles: moving between the public site and the portal
-- Admin and staff notes
 - Rules and limits
 - Common problems
 
@@ -124,12 +123,6 @@ Any unknown address ends on a page that says "404 - Page not found" with **Go Ho
 - Hirers, Vendors, Institutions and Admins have no Help page of their own; use the docs library, the contact form and the footer links.
 - Public pages do not redirect signed-in users away. Use the top button (**Dashboard** / **Continue setup**) to return to your portal.
 - Links to a shared candidate resume (`/resume/<code>`), public jobs (`/jobs/<id>`), community and events are covered in their own guides.
-
-## Admin and staff notes
-
-- Contact-form submissions arrive in a Slack channel; there is no admin screen to see or answer them, and nothing is stored in the platform.
-- Blog posts are loaded by the technical team (not through an admin page); editing an English post makes its translations regenerate on the next view.
-- The partners strip shows only organizations that are verified and have finished onboarding (Hirer or Institution face).
 
 ## Rules and limits
 

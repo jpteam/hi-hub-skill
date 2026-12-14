@@ -8,7 +8,6 @@ Hirers write and publish jobs in a three-step job composer (or with an in-app AI
 - Hirer: post a job (assistant or composer), job form fields, pipeline, screening gate, publish checklist, draft/edit/duplicate/close/reopen, jobs list, invite to apply, talent pool, tags, filter chat, matched candidates
 - Candidate: find and apply to jobs, filters, eligibility, save, recently viewed, recommendations, app differences
 - Vendor: jobs page and nudges
-- Admin
 - Visitors: public job pages and share links
 - Fit score (including the personality dimension)
 - AI features and credits
@@ -270,12 +269,6 @@ Route `/vendor/jobs` (and `/vendor/jobs/:id`, which opens that job).
 - **Nudge** (or **Re-nudge** if you already nudged that candidate for this job): opens "Nudge a candidate". Pick a candidate, add an optional note, click **Send nudge**. Failure: "Failed to send nudge". On a multi-location job you choose "Candidate chooses" (default), "Flexible" or "Choose places".
 - A nudge pre-approves the application: when the candidate accepts, the application is created with vendor approval already granted. Nudge only candidates whose skills cover the job.
 - Your sent nudges appear against candidates as Re-nudge; the Status column shows the candidate's stage, not a Nudged state.
-
----
-
-## Admin
-
-Admins have no job-posting screens in this module. An admin who opens the hirer jobs list sees an empty page. Admins can suspend or restore organizations, which hides or returns that organization's jobs (see Job statuses). Admins review Hirer skill requests (requested via Request skill).
 
 ---
 

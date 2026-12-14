@@ -73,7 +73,7 @@ Each stage lists: **where** (portal page), **guide** (file in `guides/`), **done
 5. **Approve applications** before the hirer sees them. Where: Applications. Guide: `05-applications-and-pipeline.md`.
 6. **Sign offers** as the master signatory. Where: Offers. Guide: `08-offers-and-hires.md`.
 7. **Run engagements.** My Employees, first approval of timesheets, then Invoices. Guides: `08-offers-and-hires.md`, `09-timesheets.md`, `10-invoices-and-earnings.md`.
-8. **Track results.** Dashboard and Reports. Guide: `17-dashboards-and-admin.md`.
+8. **Track results.** Dashboard and Reports. Guide: `17-dashboards.md`.
 
 ## Institution: bring students in and track placement
 

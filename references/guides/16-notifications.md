@@ -9,7 +9,6 @@ HI Hub tells people about things that happen to them in three ways: an in-app no
 - Hirer
 - Vendor
 - Institution
-- Admin
 - What you get notified about, by role
 - Rules and limits
 - Common problems
@@ -96,36 +95,6 @@ Web: `/candidate/settings?tab=notifications`. App: Settings → Notifications (`
 1. Open **Notifications** (`/institutions/notifications`). Same list as the Hirer page, with delete. Links work only for community, profile and event items; enrollment notices open nothing.
 2. Settings: `/institutions/settings?tab=notifications` has a **Mute all** switch above the Email and Push table. Turning it on stops email and push for Applications and Interviews on the Institution face; the table is disabled while it is on; a toast confirms muted or unmuted. Mute all never stops in-app rows or locked categories. Student enrollment notices belong to Applications.
 
-## Admin
-
-### Admin Notifications: `/admin/notifications`
-
-1. Shows only your own notifications, 12 per page. The type filter offers System, Contracts, Skills, Flags, Payouts and Organizations (filtering on Organizations returns nothing today). Status filter All, Unread, Read.
-2. Every row shows the bell icon. A row opens `/community`, `/admin/candidates` or `/admin/organizations`, or nothing. Mark read, Mark all read, per-row delete and Clear all work as for other roles. Opening the page clears the sidebar badge; marking read refreshes it.
-
-### Announcements: `/admin/announcements`
-
-Sidebar: System → Announcements. Three tabs: **Broadcast**, **Maintenance window**, **Sent notices** (`?tab=maintenance`, `?tab=history`). The old addresses `/admin/broadcast` and `/admin/maintenance-window` redirect here.
-
-**Send a broadcast**
-
-1. Open the **Broadcast** tab. Pick an audience: Anonymous visitors, All logged-in users (default), Candidates, Vendors, Institutions, Hirers, Admins. Each shows a reach number, which counts subscribed devices, not people (a person with two browsers counts twice). If reach fails, numbers show "-".
-2. Fill Title (up to 120 characters), Message (up to 500) and Audit note (up to 500). Live counters turn red at the limit.
-3. **Send broadcast** stays disabled until audience, title, message and audit note are all non-empty.
-4. Press it. The button reads "Sending". Success: "Broadcast sent to <audience>"; title, message and audit note clear. Failure: "Failed to send broadcast" and your text stays.
-5. A broadcast is a push to subscribed devices only. It does not appear in anyone's Notifications list (including Admins). There is no confirmation step, no recall and no protection against double-sending, so do not press twice. If the push provider rejects it, the page still says success and the entry shows a Failed tag in Recent broadcasts.
-6. **Recent broadcasts** (right side, newest 10) shows title, a Failed tag if any, audience, "<n> recipients" and relative time. It does not show the audit note or sender. States: "Recent broadcasts could not be loaded" with **Retry**; "No broadcasts sent yet".
-
-**Schedule a maintenance window**
-
-1. Open the **Maintenance window** tab.
-2. Set Start and End (not before today). If End is not after Start: "End must be after the start time."
-3. With a valid range, suggested wording appears for Title (200 characters), Body (4000) and Scroll bar message (500). If it fails: "Suggested wording could not be loaded" with Retry; you can type your own. At the limit: "Character limit reached - trim to stay within <n>."
-4. If you edit the wording then change the window, "Your wording still names the previous times" appears with **Use the new wording** and **Keep my wording**; choose one before scheduling.
-5. A preview of the email loads shortly after the title and body are valid (empty, loading, error with Retry, or the rendered email).
-6. Press **Schedule deployment**. Success: "Deployment window scheduled. Notice emailed to all active users." Failure: "Could not schedule the deployment window". Every active user is emailed once and a scroll bar message shows on every page until the window ends. The maintenance email creates no Notifications row.
-7. **Sent notices** lists maintenance windows (not broadcasts) and lets you cancel one.
-
 ## What you get notified about
 
 Titles are shortened; each can arrive in-app and, where noted by the platform, by push and email.
@@ -177,8 +146,3 @@ Titles are shortened; each can arrive in-app and, where noted by the platform, b
 | Weekly summary did not arrive | Nothing happened that week, or both switches are off, or Mute all is on | Check Settings → Notifications |
 | Settings table looks empty (Hirer, Vendor) | The preferences table shows nothing while loading and no error if loading fails | Reload the page |
 | Hirer/Vendor Settings changes do not stop a Candidate-facing or other-face notice | Switches govern events raised on your own face | Expected |
-| Admin: broadcast does not show up in Notifications | Broadcasts are push-only to subscribed devices | Expected; check reach and Recent broadcasts |
-| Admin: "Failed to send broadcast" | The request failed; fields are kept | Check connection and retry once |
-| Admin: broadcast says sent but history shows Failed | The push provider rejected it though the page toasted success | Check Recent broadcasts; resend only after confirming |
-| Admin: Schedule deployment is disabled | Time range invalid, wording stale (choose Use the new wording or Keep my wording), or a request is running | Fix the range or pick a wording option |
-| Admin: "Suggested wording could not be loaded" | Suggestion request failed | Press **Retry** or write the wording yourself |

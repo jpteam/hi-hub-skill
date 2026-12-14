@@ -1,6 +1,6 @@
 ---
 name: hihub
-description: The guide and orchestrator for HI Hub (joinhihub.com, also called PAXI Talent Hub), the platform that places vetted Indian engineering talent with hirers in Japan and the USA. It walks candidates, hirers, vendors, institutions and admins through everything in HI Hub, step by step. That covers sign-up and onboarding, profiles, posting jobs, the hiring pipeline, tests and proctoring, AI interviews, offers, timesheets, invoices, plans and AI credits, courses, community, events, notifications and dashboards. It also covers HI Hub MCP, the connector that lets a hirer's own AI tool (Claude, ChatGPT, Claude Code, Codex, VS Code, Cursor/Grok Build) build draft job posts. Use this skill whenever someone mentions HI Hub, PAXI or joinhihub, or asks how to do anything on the platform. Use it when they're stuck, see an error, or want to get from A to B ("I just signed up, how do I hire someone?"). Use it when they want to connect an AI tool or have the AI create, fill, review or prepare a job draft. If HI Hub MCP tools (search_skills, create_job_draft, validate_job and the rest) are in the session, use this skill even when nobody says "HI Hub".
+description: The guide and orchestrator for HI Hub (joinhihub.com, also called PAXI Talent Hub), the platform that places vetted Indian engineering talent with hirers in Japan and the USA. It walks candidates, hirers, vendors and institutions through everything in HI Hub, step by step. That covers sign-up and onboarding, profiles, posting jobs, the hiring pipeline, tests and proctoring, AI interviews, offers, timesheets, invoices, plans and AI credits, courses, community, events, notifications and dashboards. It also covers HI Hub MCP, the connector that lets a hirer's own AI tool (Claude, ChatGPT, Claude Code, Codex, VS Code, Cursor/Grok Build) build draft job posts. Use this skill whenever someone mentions HI Hub, PAXI or joinhihub, or asks how to do anything on the platform. Use it when they're stuck, see an error, or want to get from A to B ("I just signed up, how do I hire someone?"). Use it when they want to connect an AI tool or have the AI create, fill, review or prepare a job draft. If HI Hub MCP tools (search_skills, create_job_draft, validate_job and the rest) are in the session, use this skill even when nobody says "HI Hub".
 ---
 
 # HI Hub guide
@@ -13,7 +13,7 @@ HI Hub places vetted Indian engineering talent with hirers in Japan and the USA.
 | Hirer | Companies hiring | `/hirer/*` | No |
 | Vendor | Recruitment agencies that represent candidates | `/vendor/*` | No |
 | Institution | Colleges tracking their students | `/institutions/*` | No |
-| Admin | HI Hub staff | `/admin/*` | No |
+| Admin | HI Hub staff (not covered by this guide) | `/admin/*` | No |
 
 HI Hub MCP lets a **hirer's** own AI tool build draft job posts.
 
@@ -54,9 +54,7 @@ Ask **one** short question only when the answer changes the route. Otherwise mak
 
 ### 4. Stay accurate
 
-Answer from the guides. If they don't cover something, say you're not sure and point to HI Hub's Help page or support. A wrong click-path wastes more of their time than "I don't know". Never invent prices, dates, limits or URLs.
-
-For environments: the team's dev deployment is `https://dev.joinhihub.com`, with MCP at `https://dev-mcp.joinhihub.com/mcp`. Anywhere else, the hirer copies the MCP URL from **Settings → Connected apps** in their own HI Hub.
+Answer from the guides. If they don't cover something, say you're not sure and point to HI Hub's Help page or support. A wrong click-path wastes more of their time than "I don't know". Never invent prices, dates, limits or URLs. The hirer always copies the MCP URL from **Settings → Connected apps** in their own HI Hub.
 
 ## Topic map
 
@@ -80,7 +78,7 @@ Every guide is in `references/guides/`. Open only the one you need.
 | Community feed, posting, moderation | `14-community.md` |
 | Events: attending, hosting, check-in, challenges, leaderboards | `15-events.md` |
 | Notifications, email and push, preferences, announcements | `16-notifications.md` |
-| Home and dashboards, HI Score, trends, reports, the admin console | `17-dashboards-and-admin.md` |
+| Home and dashboards, HI Score, trends, reports, sending feedback | `17-dashboards.md` |
 | Landing page, blog, docs, Help, contact | `public-site-and-help.md` |
 | Connect an AI tool, consent, personal tokens, revoking | `../mcp-connect.md` |
 | HI Hub MCP tools, recipes, tool errors | `../mcp-tools.md` |

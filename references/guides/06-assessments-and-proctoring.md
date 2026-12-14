@@ -6,7 +6,6 @@ Skill assessments are timed tests a Candidate takes to certify a skill. There ar
 
 - Candidate: the workspace, starting a test, the three test types, before you start, resuming, scoring and the Trust Score, proctoring, results and certification, appeals, job assessments
 - Hirer: building job assessment questions (AI and CSV), question bank, leaderboard, attempt drawer, answer paper
-- Admin: question bank, assessment builder, Penalty Queue
 - Rules and limits
 - Common problems
 
@@ -295,55 +294,6 @@ Route `/hirer/assessment-responses/:jobId/:attemptId` (opens from `Preview respo
 
 ---
 
-## Admin
-
-### Question bank (`/admin/question-bank`)
-
-1. Tiles Total, Published, Draft, Retired double as status filters.
-2. Filters: skill type (Technical or Non-technical; narrows the skill list only), skills, type, level band (Easy 1-40, Intermediate 41-70, Hard 71-100), search. `Clear` resets.
-3. Row actions: Edit; Publish (on drafts); Duplicate; Retire (with confirmation). Bulk actions: Activate, Retire (confirm), Re-tag (replaces tags; empty input says "Enter at least one tag"), Delete.
-4. `Add question` opens an editor drawer. First choose Technical or Non-technical (this decides which skills and types are offered; switching clears chosen skill tags). Non-technical questions are MCQ or Voice only.
-5. Voice question: the question the assistant asks aloud plus a rubric of key points, one per line, at least 2 ("List at least 2 key points, one per line"). A voice question has no image or video.
-6. Validation order: question text, a skill, type (non-technical), correct answer, every option, 2+ key points, answer key. Multi-select is not supported. MCQ needs options, none empty, with a correct one. A published question stays editable.
-7. Question status: Draft, then Published (Active), then Retired. Retired is final. Deleted questions are soft-deleted. Closing a dirty drawer asks "Discard unsaved changes?".
-8. Uploads: image JPG, PNG, WEBP or GIF up to 5 MB; video MP4 or WebM up to 50 MB.
-9. CSV import: `Download template`; errors like "The file is empty." or "Missing required column(s)..."; preview "N questions ready to import" as Draft or Active, per-row results, Export error rows.
-10. Bulk delete does not check whether a question sits in an active paper. Do not delete a question from an active non-technical pool; running attempts lose it. A bulk re-tag that would leave an active paper short returns an error and is refused.
-
-### Assessment builder (`/admin/assessment-builder`)
-
-- List with search, Technical/Non-technical category filter, skill filter and sort. `New assessment` asks Technical or Non-technical; non-technical needs a non-technical skill and Voice or MCQ.
-- Paper status: Draft, Active (publish), Retired. Active can be retired (no confirm) or switched to draft (confirm: "New candidates cannot start this assessment while it is a draft. Current attempts continue."). Only drafts can be edited or deleted ("Delete assessment?"). Retired is final.
-- Technical editor: name up to 120 characters, skill, duration 15 minutes to 3 hours in 15-minute steps (default 30), boards with depth 2-50 and a readiness callout per difficulty band. Publish is enabled only when every band has enough questions.
-- Non-technical editor: duration 5 to 60 minutes in steps of 5 (default 10); questions per test default 10, never more than the pool; blockers listed under "Before you publish"; ready callout "Each test asks {k} of the {N} questions you added." The pool picker lists active questions of the paper's type tagged with the skill, 50 per page; `Write a voice question` creates, publishes and adds one. A voice paper needs a rubric of 2+ key points per question.
-- Publish needs a skill and at least one section. A refusal shows "Publish was blocked" with the message.
-- Only one active standard paper per skill and answer mode: "Another ... paper for this skill is already active. Retire it before publishing this one."
-- Switching to draft does not check for running attempts: running attempts keep their deadline and new starts are refused.
-- Keep Galton depth and question volume consistent across skills and papers of a skill, because scores are compared across skills and candidates get a random active paper.
-
-### Penalty Queue (`/admin/penalty-queue`)
-
-Escalated attempts (see "Your attempt is sent to the Penalty Queue" above) appear here.
-1. List: search by name or email, status (All, Needs review, Cleared, Upheld), date range, Trust Score range. Columns Candidate, Role, Level, Signals, Status, Captured; newest first, 20 per page. "Queue is clear" shows when nothing is escalated; "No matching attempts" with Reset filters when a filter matches nothing.
-2. Click an item to open the review drawer: Trust /100, signal counts, Raw /100, a moderation banner, snapshot thumbnails, Webcam and Screen evidence videos ("Stitching ... snapshots into a video..."), signals, the Candidate's statement (appeal) and case history.
-3. Verdict buttons depend on the candidate's state: not moderated: Approve, Uphold, Suspend, Ban, Reset score, Reset attempt, Override score. Suspended: Approve, Uphold, Ban, Reset score, Reset attempt, Override score, Lift. Banned: Approve, Uphold, Lift.
-4. Each action opens an inline confirm that requires a reason (1 to 500 characters). Suspend takes 1-365 days (default 7); Override takes a score from 0 to 100 (default 50). Uphold note can be up to 2000 characters.
-5. What each does:
-   - Uphold: records the decision and keeps the Trust Score; the score is unchanged.
-   - Approve (and the Overturn decision): sets the Trust Score back to 100; it does not change the final score or certification. Use Override score to restore a score.
-   - Suspend or Ban: the user's account is suspended and logged out of all devices. A banned candidate accepts only Lift or Approve; a suspended one cannot be suspended again.
-   - Lift: reactivates the account (error if nothing is active).
-   - Reset score: sets raw, adjusted and final scores to 0. Reset attempt: clears the scores and marks the attempt abandoned (it no longer counts). Override score: sets all three scores to your value and reopens an abandoned attempt.
-   - Each of these recomputes the skill's certification; if no completed attempt reaches the bar, the certification is removed and an assessment-sourced skill reverts to self-reported or is removed.
-6. Moderation actions (Suspend, Ban, Reset, Override) do not close the item: it stays "Needs review" until Uphold or Approve. A decided item cannot be decided again (error "already adjudicated"); after a decision the UI offers only Lift when moderation is active.
-7. A resolved item reads "Cleared. Trust Score restored to 100/100." or "Upheld. Trust Score {n}/100 stands."
-8. Toasts: "Penalty upheld for {name}", "{Label} - {name}"; failures show the message.
-9. The candidate is not notified of escalation, decisions or moderation. Admin actions are logged in a case history, but the page does not record which admin acted (the actor shows as System).
-10. An appeal can be filed after the admin has decided; it is not reviewed because the item cannot be re-decided.
-11. Evidence: choose Webcam or Screen to build a video from the attempt's snapshots; with no snapshots there is nothing to show.
-
----
-
 ## Rules and limits
 
 - 3 completed attempts per skill, all papers combined; voice attempts share the same 3. No cooldown between attempts.
@@ -360,7 +310,6 @@ Escalated attempts (see "Your attempt is sent to the Penalty Queue" above) appea
 - Appeal: one per attempt, reason category plus 20 to 500 characters, no deadline, response "within 2 business days".
 - Recordings and snapshots are for review only; camera video is removed within the retention window (voice recordings 90 days).
 - Assessment AI features (question generation, answer grading, voice examiner, translation) do not charge credits.
-- Admin limits: technical duration 15 min to 3 h in 15-min steps; non-technical 5-60 min in 5-min steps; Suspend 1-365 days; Override 0-100; image 5 MB, video 50 MB.
 
 ## Common problems
 

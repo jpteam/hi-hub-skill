@@ -10,7 +10,6 @@ HI Hub Learning is a course library. HI Hub staff (Admin) build courses out of m
 - Hirer: give courses to hired candidates
 - Vendor: give courses to employees
 - Institution: give courses to students
-- Admin: build, publish, set access, see enrollments
 - AI features
 - Rules and limits
 - Common problems
@@ -219,69 +218,6 @@ Sidebar "Courses" (`/institutions/courses`). Works like the Vendor page, for stu
 6. A student who leaves, or whose status is no longer Registered or Studying, loses the course.
 7. Free courses say "Open to every student".
 
-## Admin
-
-Admin menu, Learning, Courses (`/admin/learning/courses`; `/admin/learning` redirects here). Job Roles are under Catalogs.
-
-### Course list
-
-- Columns: Course, Type, Level, Roles, Skills, Modules, Status (Published, Draft, or "Draft · no modules"). Search by title; filters Type, Level, Status. 25, 50, 100 per page. Sorting only reorders the page shown.
-- Row actions: Edit, publish toggle, Delete, View enrollments.
-- Delete asks to confirm; "Course has modules or certifications - remove them first" if any module, certificate or attempt exists.
-
-### Create or edit a course
-
-`/admin/learning/courses/new` and `/admin/learning/courses/:courseId/edit`. A stepper shows Course, Modules, Access.
-
-1. Fill title (up to 200), type (Technical, Non-technical or Language learning), level, description (up to 10000), at least one learning outcome (one per line, up to 500 characters each), at least one job role, at least one skill, an uploaded thumbnail, the tutor name, and an optional Price in rupees (GST included, from 1 to 100000; empty means free). A Language-learning course needs a Language and has no job roles or skills.
-2. Save. A new course starts as a draft, open to all, unpublished. A duplicate title says "A course with this title already exists".
-3. Modules, grand assessment and Publish sections appear once the course exists.
-4. A published course is read-only ("This course is published. Move it to draft (Unpublish) to make changes.") including price. Change content only while unpublished. The type cannot change to or from Language learning once modules exist.
-5. A draft without access set shows a banner with "Configure access".
-
-### Modules, lessons and quizzes
-
-`/admin/learning/courses/:courseId/modules/new` and `.../modules/:moduleId/edit`
-
-1. Add a module: title (up to 200), description, expected minutes 1 to 10080 ("Duration must be between 1 and 10080 minutes"). It stays on the edit view ("Module ... added - add content below").
-2. Reorder modules with the move up and down arrows. Delete a module: refused if candidates have progress ("Candidates have progress on this module - cannot delete").
-3. Add lessons (only after the module exists): upload a video (MP4, WebM or MOV up to 2 GB), upload a reader file (PDF, Word or PowerPoint, 50 MB), or give an https link. Transcripts upload per language (up to 6; `.vtt`, `.srt`, `.txt`, 2 MB each), "Transcript upload failed. Use .vtt, .srt or .txt under 2 MB." Deleting a lesson removes the progress candidates have on it.
-4. Add quizzes in the Assessments section. Fields: name, type (multiple choice, voice, and in Language courses a Language quiz), Graded or Practice, pass mark 1 to 100, time limit 1 to 600 minutes, max attempts 1 to 20 (leave empty for unlimited). Errors: "Name the assessment", "Pass % must be between 1 and 100", "Time limit must be between 1 and 600 minutes", "Max attempts must be between 1 and 20".
-5. Multiple-choice questions need a question, exactly 4 options and one correct option ("Question n: exactly 4 options are required"), up to 500 questions. Bulk import from a CSV (up to 200 questions, 5 MB; columns stem, option_a to option_d, correct, explanation, media type, media URL); skipped rows are named. Question type is locked once questions exist.
-6. A quiz with candidate attempts cannot be deleted.
-7. Voice quiz: write a description of the assessment (20 to 4000 characters), optionally tick the lessons toggle, press "Build examiner" (see AI features), read the card, and save. Saving needs a built card, weights totalling 100 and a time limit of 2 to 10 minutes ("Build the examiner before saving").
-8. Language courses: add AI adaptive learning lessons (goal, 1 to 30 target items, mastery rule) and Language quizzes (1 to 20 spoken items). Both can be filled by importing a JSON file (use "JSON template"); errors name the item and field and change nothing; nothing saves until you press Save.
-
-### Grand assessment
-
-In the course editor, "Grand assessment" holds the one graded final test (multiple choice or voice, and Language in Language courses). It needs at least one module. Set Max attempts if you want the restart path (unlimited never restarts). It is locked while the course is published.
-
-### Access
-
-`/admin/learning/courses/:courseId/access`
-
-1. Choose "Open to all" or "Restricted". Open to all can be saved at once.
-2. Restricted needs at least one complete rule:
-   - Organization rule: pick a verified organization and face (Institution, Vendor or Hirer), then scope: all, pick specific candidates, or by program, batch or department.
-   - Region rule: 2-letter country, optional state and city, optionally a candidate subset.
-   - Standalone rule: all candidates with no organization, or pick specific candidates.
-3. "Save" shows "Course access saved" and allows publishing. Crossing out a candidate under an organization rule removes only that organization's access for them; the organization's table then shows "Removed by HI Hub". Picking them again clears it. Progress and certificates are kept.
-4. The spec disagrees on whether this page can be edited after publishing (one rule says edits reach learners at once even when published; the page itself shows a disabled banner on published courses). If you cannot edit, unpublish first.
-5. Access grants for region and standalone rules are a snapshot at save time; someone who joins later gets access only after you save again.
-
-### Publish and unpublish
-
-- "Publish" needs: at least one module; access saved once; a saved graded grand assessment. The editor also expects a publishable item in a module. Messages: "Configure course accessibility before publishing", "Create the graded grand assessment before publishing".
-- "Unpublish" hides the course from learners at once; their progress stays. Published learners who already started see "This course is no longer published" with their progress and certificate kept.
-
-### Sale offers
-
-On a paid course Admin can set one sale offer: a whole percent from 5 to 90 between a start and an end date and time; it can be set while published and stopped. A free course cannot have one. Removing the price stops the offer. During the offer, the course costs the list price minus the percent, rounded down to a whole rupee (never under 1).
-
-### Enrollments
-
-Row action "View enrollments" opens a panel: search by name or email, filters for status (Not started, In progress, Completed) and source (HI Hub or organization), progress, current module, certificate and grand score. It can open a candidate's course list. Per-candidate module quiz scores are not shown yet; only the grand score. Finance, Course purchases shows paid course purchases.
-
 ## AI features
 
 All of these are free to the user; no credits are charged.
@@ -342,8 +278,3 @@ All of these are free to the user; no credits are charged.
 | Hirer: candidate not in the list | Contract not signed or not at Hired stage | Finish the hire; the candidate then appears. |
 | Vendor/Institution: "Tick 500 employees or fewer, or tick every employee." | Over 500 ticked | Tick fewer, or tick everyone. |
 | Vendor/Institution: checkboxes disabled | You are not an owner or admin | Ask an owner or admin to save the change. |
-| Admin: cannot publish | No module, access not saved, or no saved graded grand assessment | Add a module, open Access and save, create the grand assessment. |
-| Admin: "Course has modules or certifications - remove them first" | The course is in use | Unpublish instead, or remove content that has no candidate activity. |
-| Admin: "Candidates have progress on this module - cannot delete" | Someone has progress or attempts there | Keep the module. |
-| Admin: Build examiner is off | The description is under 20 characters | Write at least 20 characters. |
-| Admin: course form disabled | The course is published | Unpublish, edit, republish. |
