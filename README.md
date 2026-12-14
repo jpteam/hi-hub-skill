@@ -20,12 +20,12 @@ One command for every AI coding assistant on your computer:
 npx hi-hub-skill
 ```
 
-It finds the assistants you have and asks which ones should get the skill:
+It finds the assistants you have, marks the ones that already have the skill, and asks which ones to install into (picking an installed one updates it):
 
 ```
 Which AI assistants should get the HI Hub skill?
 
-   1. ✓ Claude Code
+   1. ✓ Claude Code  (already installed)
    2. ✓ Codex
    3. ✓ Cursor
    4.   Gemini CLI
